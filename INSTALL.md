@@ -35,13 +35,13 @@ the local projects and the `sources` folder is the installation folder:
 The command below creates a new project, assumed it is executed at the same
 level as the `packages` and `sources` folders.
 
-The command below install the project by copying it instead of creating a symlink.
+The command below installs the project by copying it instead of creating a symlink.
 
 ```bash
 (export COMPOSER_MIRROR_PATH_REPOS=1 && composer create-project --repository=./packages/a12sfactory-project/packages-local.json aion-solutions/a12sfactory-project sources --stability dev --no-interaction)
 ```
 
-The comand below does the same without installing the dependencies.
+The command below does the same without installing the dependencies.
 
 ```
 (export COMPOSER_MIRROR_PATH_REPOS=1 && composer create-project --repository=./packages/a12sfactory-project/packages-local.json aion-solutions/a12sfactory-project sources --stability dev --no-interaction --no-install)

@@ -6,11 +6,18 @@ services:
     networks:
       - a12s-local
 
+  composer:
+    extends:
+      file: base-services.yml
+      service: composer
+    networks:
+      - a12s-local
+
   nginx:
     extends:
       file: base-services.yml
       service: nginx_with_labels
-    links:
+    depends_on:
       - php
     networks:
       - a12s-local

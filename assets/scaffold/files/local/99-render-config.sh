@@ -15,10 +15,10 @@ if [ -f /app/static-error-pages/50x.html ]; then
 fi
 
 # Default to empty string if not provided.
-: "${FASTCGI_EXTRA_DIRECTIVES:=}"
+FASTCGI_EXTRA_DIRECTIVES="${FASTCGI_EXTRA_DIRECTIVES:=}"
 
 # Render main config from template (substitute only these variables).
-envsubst '$FASTCGI_URL $FASTCGI_PORT $FASTCGI_EXTRA_DIRECTIVES' \
+envsubst '$FASTCGI_URL $FASTCGI_PORT $FASTCGI_EXTRA_DIRECTIVES $NGINX_ALLOWED_PHP_FILES' \
   < /etc/nginx/nginx.conf.template \
   > /etc/nginx/nginx.conf
 

@@ -99,6 +99,7 @@ $databases = [
       'driver' => getenv('DATABASE_DRIVER'),
       'prefix' => getenv('DATABASE_PREFIX') ?: '',
       'isolation_level' => 'READ COMMITTED',
+      'collation' => 'utf8mb4_general_ci',
     ],
   ],
 ];

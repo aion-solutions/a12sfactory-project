@@ -11,34 +11,60 @@
         }
     ],
     "require": {
-        "composer/installers": "^2.3",
+        "php": ">=8.3",
+        "aion-solutions/a12s_drupal_compiler": "2.0.x-dev",
         "aion-solutions/a12sfactory": "^5.0",
-        "drupal/core-composer-scaffold": "^9.2",
-        "oomphinc/composer-installers-extender": "^1.0 | ^2.0",
-        "php": ">=8.3"
+        "aion-solutions/drupal-recipes-installer": "dev-main",
+        "composer/installers": "^2.3",
+        "drupal/a12s_basetheme": "dev-main",
+        "drupal/ace_editor": "^2.0",
+        "drupal/admin_toolbar": "^3.6",
+        "drupal/draggableviews": "^2.1",
+        "drupal/email_registration": "^2.0@RC",
+        "drupal/field_group": "^4.0",
+        "drupal/pathauto": "^1.14",
+        "drupal/realname": "^2.0",
+        "npm-asset/ace-builds": "~1.0",
+        "oomphinc/composer-installers-extender": "^1.0 | ^2.0"
     },
     "require-dev": {
-        "drupal/core-dev": "*"
+        "drupal/core-dev": "*",
+        "drupal/devel_entity_updates": "^5.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
+    "autoload": {
+        "classmap": [
+            "scripts/composer/CopyPatches.php"
+        ]
+    },
     "config": {
         "component-dir": "/tmp",
         "sort-packages": true,
         "allow-plugins": {
+            "aion-solutions/a12s_drupal_compiler": true,
+            "aion-solutions/a12sfactory-project": true,
+            "aion-solutions/drupal-recipes-installer": true,
             "composer/installers": true,
             "cweagans/composer-patches": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/core-composer-scaffold": true,
             "oomphinc/composer-installers-extender": true,
+            "php-http/discovery": true,
             "phpstan/extension-installer": true,
-            "drupal/core-recipe-unpack": true
+            "tbachert/spi": true
         }
     },
     "extra": {
         "composer-exit-on-patch-failure": true,
+        "a12s_compiler": {
+            "node-modules-path": "../node_modules",
+            "sources-path": "web/themes/custom/certina_workplace"
+        },
         "drupal-scaffold": {
             "allowed-packages": [
-                "drupal/core"
+                "drupal/core",
+                "aion-solutions/a12sfactory-project"
             ],
             "file-mapping": {
                 "[web-root]/.ht.router.php": false,
@@ -66,6 +92,9 @@
                     "overwrite": false
                 },
                 "[web-root]/sites/development.services.yml": {
+                    "path": "assets/scaffold/files/development.services.yml",
+                    "overwrite": false
+                },
                 "[web-root]/sites/example.settings.local.php": false,
                 "[web-root]/sites/example.sites.php": false,
                 "[web-root]/sites/README.txt": false,
@@ -73,9 +102,6 @@
                 "[web-root]/themes/README.txt": false,
                 "[web-root]/update.php": false,
                 "[web-root]/web.config": false,
-                    "path": "assets/scaffold/files/development.services.yml",
-                    "overwrite": false
-                },
                 "[project-root]/.gitignore": {
                     "path": "assets/scaffold/files/default.gitignore",
                     "overwrite": false
@@ -96,6 +122,10 @@
                     "path": "assets/scaffold/files/docker-compose.yml",
                     "overwrite": false
                 },
+                "[project-root]/docker-compose.override.yml": {
+                    "path": "assets/scaffold/files/docker-compose.override.yml",
+                    "overwrite": false
+                },
                 "[project-root]/.env.example": {
                     "path": "assets/scaffold/files/env.example",
                     "overwrite": false
@@ -108,24 +138,36 @@
                     "path": "assets/scaffold/files/github/workflow-build-services.yml",
                     "overwrite": false
                 },
-                "[project-root]/local/nginx-entrypoint.sh": {
-                    "path": "assets/scaffold/files/local/nginx-entrypoint.sh",
+                "[project-root]/local/99-render-config.sh": {
+                    "path": "assets/scaffold/files/local/99-render-config.sh",
                     "overwrite": false
                 },
-                "[project-root]/local/.bash_history": {
+                "[project-root]/local/composer.Dockerfile": {
+                    "path": "assets/scaffold/files/local/composer.Dockerfile",
+                    "overwrite": false
+                },
+                "[project-root]/local/bash_history.txt": {
                     "path": "assets/scaffold/files/local/default.bash_history",
                     "overwrite": false
                 },
-                "[project-root]/local/nginx.conf": {
-                    "path": "assets/scaffold/files/local/nginx.conf",
+                "[project-root]/local/98-nginx-user.sh": {
+                    "path": "assets/scaffold/files/local/98-nginx-user.sh",
                     "overwrite": false
                 },
                 "[project-root]/local/php-entrypoint.sh": {
                     "path": "assets/scaffold/files/local/php-entrypoint.sh",
                     "overwrite": false
                 },
-                "[project-root]/local/uploads.ini": {
-                    "path": "assets/scaffold/files/local/uploads.ini",
+                "[project-root]/local/99-local-php.ini": {
+                    "path": "assets/scaffold/files/local/99-local-php.ini",
+                    "overwrite": false
+                },
+                "[project-root]/patches/README.md": {
+                    "path": "assets/scaffold/files/README-patches.md",
+                    "overwrite": false
+                },
+                "[project-root]/services/README.md": {
+                    "path": "assets/scaffold/files/services/README.md",
                     "overwrite": false
                 },
                 "[project-root]/services/nginx/.dockerignore": {
@@ -140,6 +182,26 @@
                     "path": "assets/scaffold/files/services/nginx/nginx.conf",
                     "overwrite": false
                 },
+                "[project-root]/services/nginx/static-error-pages/.gitignore": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages/default.gitignore",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages/401.html": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages/401.html",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages/403.html": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages/403.html",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages/404.html": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages/404.html",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages/50x.html": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages/50x.html",
+                    "overwrite": false
+                },
                 "[project-root]/services/php/.dockerignore": {
                     "path": "assets/scaffold/files/services/php/dockerignore",
                     "overwrite": false
@@ -152,16 +214,8 @@
                     "path": "assets/scaffold/files/services/php/Dockerfile-xdebug",
                     "overwrite": false
                 },
-                "[project-root]/services/php/php.ihi": {
+                "[project-root]/services/php/php.ini": {
                     "path": "assets/scaffold/files/services/php/php.ini",
-                    "overwrite": false
-                },
-                "[project-root]/services/php/php-production.ini": {
-                    "path": "assets/scaffold/files/services/php/php-production.ini",
-                    "overwrite": false
-                },
-                "[project-root]/services/php/uploads.ini": {
-                    "path": "assets/scaffold/files/services/php/uploads.ini",
                     "overwrite": false
                 },
                 "[project-root]/services/php/www.conf": {
@@ -185,6 +239,9 @@
             ],
             "web/core": [
                 "type:drupal-core"
+            ],
+            "web/libraries/ace": [
+                "npm-asset/ace-builds"
             ],
             "web/libraries/{$name}": [
                 "type:bower-asset",
@@ -221,6 +278,25 @@
         "assets": {
             "type": "composer",
             "url": "https://asset-packagist.org"
+        },
+        "drupal-recipes": {
+            "type": "path",
+            "url": "recipes/*",
+            "symlink": true
         }
+    },
+    "scripts": {
+        "pre-install-cmd": [
+            "A12s\\Composer\\CopyPatches::initConfiguration"
+        ],
+        "pre-update-cmd": [
+            "A12s\\Composer\\CopyPatches::initConfiguration"
+        ],
+        "post-drupal-scaffold-cmd": [
+            "chmod 754 local/98-nginx-user.sh local/99-render-config.sh"
+        ]
+    },
+    "scripts-descriptions": {
+        "copy-patches": "Copies patches from dependencies (default: aion-solutions/a12sfactory) to the root patches folder, so 'composer-patches' plugin car execute them.\nUsage:\ncomposer run-script copy-patches -- vendor/package\nUsage in composer.json:\n\"scripts\": { \"post-install-cmd\": \"@copy-patches aion-solutions/a12sfactory, another/package\" }"
     }
 }

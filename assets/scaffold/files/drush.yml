@@ -8,6 +8,6 @@ command:
       options:
         db-url: ${env.DATABASE_DRIVER}://${env.DATABASE_USER}:${env.DATABASE_PASSWORD}@${env.DATABASE_HOST}:${env.DATABASE_PORT}/${env.DATABASE_NAME}
         account-name: Webmaster
-        account-mail: dev@a12s.io
-        site-mail: dev@a12s.io
+        account-mail: dev@aion-solutions.lu
+        site-mail: dev@aion-solutions.lu
         locale: en

@@ -11,6 +11,18 @@
 /web/profiles/contrib/
 /web/libraries/
 
+# Ignore "patches" folder as patches are copied by CopyPatches script.
+/patches/
+
+# Ignore "services" folder as files are scaffolded. This folder defines the
+# settings for building the Docker image.
+/services/
+
+# Ignore scaffolded files that are use for local development, so everybody can
+# customize them for his local usage specifically.
+/docker-compose.override.yml
+/local/
+
 # Ignore local configuration files.
 /web/sites/*/settings.local.php
 /web/sites/development.services.yml
