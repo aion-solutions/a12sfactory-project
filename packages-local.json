@@ -1,0 +1,14 @@
+{
+  "packages": {
+    "aion-solutions/a12sfactory-project": {
+      "dev-master": {
+        "name": "aion-solutions/a12sfactory-project",
+        "version": "1.0.0",
+        "dist": {
+          "url": "./packages/a12sfactory-project",
+          "type": "path"
+        }
+      }
+    }
+  }
+}

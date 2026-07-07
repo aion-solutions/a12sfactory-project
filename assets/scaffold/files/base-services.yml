@@ -1,0 +1,65 @@
+services:
+  php:
+    container_name: ${PROJECT_NAME}_php
+    image: ${DOCKER_IMAGE_PHP:-ghcr.io/aion-solutions/php-8.3:8.3.21-r1-xdebug}
+    env_file:
+      - .env
+    environment:
+      PROJECT_NAME: ${PROJECT_NAME:-undefined}
+      HISTFILE: /app/.bash_history
+      HISTSIZE: 1000
+      SAVEHIST: 1000
+      APP_URL: $PROJECT_NAME.a12s.local
+      PHP_IDE_CONFIG: serverName=${PHP_IDE_SERVER_NAME:-${PROJECT_NAME}-server}
+      XDEBUG_CONFIG: client_host=host.docker.internal
+      DATABASE_NAME: "${DATABASE_NAME:-${PROJECT_NAME}}"
+      DATABASE_DRIVER: "${DATABASE_DRIVER:-mysql}"
+      DATABASE_HOST: "${DATABASE_HOST:-mariadb}"
+      DATABASE_USER: "${DATABASE_USER:-root}"
+      DATABASE_PASSWORD: "${DATABASE_PASSWORD:-dev}"
+      DATABASE_PORT: "${DATABASE_PORT:-3306}"
+      SMTP_TRANSPORT: "${SMTP_TRANSPORT:-smtp}"
+      SMTP_HOST: "${SMTP_HOST:-mailhog}"
+      SMTP_PORT: "${SMTP_PORT:-1025}"
+      APP_ENV: "local"
+      APP_SCHEME: "https://"
+      DRUSH_ALLOW_XDEBUG: 1
+      CURRENT_UID: "${CURRENT_UID:-501}"
+      CURRENT_GID: "${CURRENT_GID:-20}"
+    volumes:
+      - .:/app
+      - ../public/:/app/web/sites/default/files
+      - ../private/:/app/private
+      - ./local/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ${AION_CERTIFICATES_PATH}/a12s.local.pem:/usr/local/share/ca-certificates/a12s.local.pem
+      - ./local/php-entrypoint.sh:/usr/local/bin/php-entrypoint.sh:ro
+    labels:
+      - traefik.enable=false
+    entrypoint: /usr/local/bin/php-entrypoint.sh
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  nginx:
+    container_name: ${PROJECT_NAME}_nginx
+    image: ${DOCKER_IMAGE_NGINX:-nginx:1.28-alpine}
+    env_file:
+      - .env
+    environment:
+      CURRENT_UID: "${CURRENT_UID:-501}"
+      CURRENT_GID: "${CURRENT_GID:-20}"
+    volumes:
+      - .:/app
+      - ../public/:/app/web/sites/default/files
+      - ../private/:/app/private
+      - ./local/nginx.conf:/etc/nginx/nginx.conf.template:ro
+      - ./local/nginx-entrypoint.sh:/usr/local/bin/nginx-entrypoint.sh:ro
+    entrypoint: /usr/local/bin/nginx-entrypoint.sh
+
+  nginx_with_labels:
+    extends:
+      file: base-services.yml
+      service: nginx
+    labels:
+      - traefik.http.services.app-$PROJECT_NAME.loadbalancer.server.port=8000
+      - traefik.http.routers.app-$PROJECT_NAME-https.rule=Host(`$PROJECT_NAME.a12s.local`)
+      - traefik.http.routers.app-$PROJECT_NAME-https.tls=true

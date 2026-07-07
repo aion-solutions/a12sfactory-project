@@ -1,0 +1,20 @@
+services:
+  php:
+    extends:
+      file: base-services.yml
+      service: php
+    networks:
+      - a12s-local
+
+  nginx:
+    extends:
+      file: base-services.yml
+      service: nginx_with_labels
+    links:
+      - php
+    networks:
+      - a12s-local
+
+networks:
+  a12s-local:
+    external: true
