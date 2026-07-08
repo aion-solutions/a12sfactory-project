@@ -6,6 +6,7 @@ use Composer\DependencyResolver\Operation\InstallOperation;
 use Composer\Factory;
 use Composer\InstalledVersions;
 use Composer\Installer\PackageEvents;
+use Composer\IO\ConsoleIO;
 use Composer\Script\Event;
 use Composer\Installer\PackageEvent;
 use Composer\Util\Filesystem;
@@ -46,7 +47,7 @@ class CopyPatches {
       self::getFileSystem()->ensureDirectoryExists($projectRootPath . '/patches');
 
       foreach (self::$packages as $package) {
-        self::processPackage($package);
+        self::processPackage($package, $io);
       }
 
       // Ensure the required patches are copied before the package is processed
@@ -70,7 +71,7 @@ class CopyPatches {
     if (($operation instanceof InstallOperation) && in_array($operation->getPackage()->getName(), self::$packages)) {
       $io = $event->getIO();
       $package = $operation->getPackage();
-      $patchesCount = self::processPackage($package->getName());
+      $patchesCount = self::processPackage($package->getName(), $io);
 
       if ($io->isVerbose()) {
         if ($patchesCount) {
@@ -101,6 +102,8 @@ class CopyPatches {
    *
    * @param string $packageName
    *   The name of the package to process.
+   * @param \Composer\IO\ConsoleIO $io
+   *   The IO instance.
    *
    * @return int
    *   The number of patches copied.
@@ -108,27 +111,33 @@ class CopyPatches {
    * @throws \ErrorException
    *   On error copying patches.
    */
-  protected static function processPackage(string $packageName): int {
-    $packagePath = InstalledVersions::getInstallPath($packageName);
+  protected static function processPackage(string $packageName, ConsoleIO $io): int {
     $patchesCount = 0;
 
-    if ($packagePath && is_dir($packagePath . '/patches')) {
-      $patchesDir = $packagePath . '/patches';
-      $finder = Finder::create()
-        ->files()
-        ->ignoreVCS(true)
-        ->ignoreDotFiles(true)
-        ->depth(0)
-        ->in($patchesDir);
+    try {
+      $packagePath = InstalledVersions::getInstallPath($packageName);
 
-      if (count($finder) > 0) {
-        $rootDir = dirname(Factory::getComposerFile());
+      if ($packagePath && is_dir($packagePath . '/patches')) {
+        $patchesDir = $packagePath . '/patches';
+        $finder = Finder::create()
+          ->files()
+          ->ignoreVCS(true)
+          ->ignoreDotFiles(true)
+          ->depth(0)
+          ->in($patchesDir);
 
-        foreach ($finder as $file) {
-          self::getFileSystem()->copy($file->getPathname(), $rootDir . '/patches/' . $file->getFilename());
-          $patchesCount++;
+        if (count($finder) > 0) {
+          $rootDir = dirname(Factory::getComposerFile());
+
+          foreach ($finder as $file) {
+            self::getFileSystem()->copy($file->getPathname(), $rootDir . '/patches/' . $file->getFilename());
+            $patchesCount++;
+          }
         }
       }
+    }
+    catch (\OutOfBoundsException $e) {
+      $io->write('<warning>' . $e->getMessage() . '</warning>');
     }
 
     return $patchesCount;

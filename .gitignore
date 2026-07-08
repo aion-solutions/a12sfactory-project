@@ -1,5 +1,6 @@
 # Composer file for local project creation.
-./packages-local.json
+/packages-local.json
 
 # IDE
 /.idea
+

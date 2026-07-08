@@ -52,6 +52,7 @@
             "oomphinc/composer-installers-extender": true,
             "php-http/discovery": true,
             "phpstan/extension-installer": true,
+            "symfony/runtime": true,
             "tbachert/spi": true
         }
     },
@@ -278,11 +279,6 @@
         "assets": {
             "type": "composer",
             "url": "https://asset-packagist.org"
-        },
-        "drupal-recipes": {
-            "type": "path",
-            "url": "recipes/*",
-            "symlink": true
         }
     },
     "scripts": {

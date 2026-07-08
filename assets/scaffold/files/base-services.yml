@@ -63,7 +63,7 @@ services:
     env_file:
       - .env
     environment:
-      NGINX_ALLOWED_PHP_FILES: ${NGINX_ALLOWED_PHP_FILES:-index}
+      NGINX_ALLOWED_PHP_FILES: ${NGINX_ALLOWED_PHP_FILES:-index|core/install}
       FASTCGI_URL: ${PROJECT_NAME}_php
       FASTCGI_PORT: 9000
       FASTCGI_EXTRA_DIRECTIVES: |
