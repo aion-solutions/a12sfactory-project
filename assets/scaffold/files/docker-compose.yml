@@ -6,19 +6,24 @@ services:
     networks:
       - a12s-local
 
-  composer:
-    extends:
-      file: base-services.yml
-      service: composer
-    networks:
-      - a12s-local
-
   nginx:
     extends:
       file: base-services.yml
       service: nginx_with_labels
     depends_on:
       - php
+    volumes:
+      # Change to "performance.prod.conf" to test the production configuration.
+      - ./services/nginx/performance.dev.conf:/etc/nginx/conf.d/performance.conf
+      # Make use of the static error pages...
+      - ./services/nginx/static-error-pages:/app/static-error-pages
+      - ./services/nginx/static-error-pages.conf:/etc/nginx/conf.d/static-error-pages.conf:ro
+      - ./services/nginx/static-error-pages-location.conf:/etc/nginx/conf.d/static-error-pages-location.conf:ro
+      - ./services/nginx/static-error-pages-assets.conf:/etc/nginx/conf.d/static-error-pages-assets.conf:ro
+      # Or comment all lines above and uncomment the line below.
+      #- ./services/nginx/static-error-pages-assets.disabled.conf:/etc/nginx/conf.d/static-error-pages-assets.disabled.conf:ro
+    labels:
+      - traefik.docker.network=a12s-local
     networks:
       - a12s-local
 

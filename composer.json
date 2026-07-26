@@ -113,7 +113,7 @@
                 },
                 "[project-root]/base-services.yml": {
                     "path": "assets/scaffold/files/base-services.yml",
-                    "overwrite": false
+                    "overwrite": true
                 },
                 "[project-root]/drush/drush.yml": {
                     "path": "assets/scaffold/files/drush.yml",
@@ -159,8 +159,8 @@
                     "path": "assets/scaffold/files/local/php-entrypoint.sh",
                     "overwrite": false
                 },
-                "[project-root]/local/99-local-php.ini": {
-                    "path": "assets/scaffold/files/local/99-local-php.ini",
+                "[project-root]/local/zz-local-php.ini": {
+                    "path": "assets/scaffold/files/local/zz-local-php.ini",
                     "overwrite": false
                 },
                 "[project-root]/patches/README.md": {
@@ -181,6 +181,22 @@
                 },
                 "[project-root]/services/nginx/nginx.conf": {
                     "path": "assets/scaffold/files/services/nginx/nginx.conf",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages.conf": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages.conf",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages-assets.conf": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages-assets.conf",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages-assets.disabled.conf": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages-assets.disabled.conf",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/static-error-pages-location.conf": {
+                    "path": "assets/scaffold/files/services/nginx/static-error-pages-location.conf",
                     "overwrite": false
                 },
                 "[project-root]/services/nginx/static-error-pages/.gitignore": {
