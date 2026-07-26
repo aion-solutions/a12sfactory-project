@@ -12,9 +12,7 @@
     ],
     "require": {
         "php": ">=8.3",
-        "aion-solutions/a12s_drupal_compiler": "2.0.x-dev",
         "aion-solutions/a12sfactory": "^5.0",
-        "aion-solutions/drupal-recipes-installer": "dev-main",
         "composer/installers": "^2.3",
         "drupal/a12s_basetheme": "dev-main",
         "drupal/ace_editor": "^2.0",
@@ -28,6 +26,8 @@
         "oomphinc/composer-installers-extender": "^1.0 | ^2.0"
     },
     "require-dev": {
+        "aion-solutions/a12s_drupal_compiler": "2.0.x-dev",
+        "aion-solutions/drupal-recipes-installer": "dev-main",
         "drupal/core-dev": "*",
         "drupal/devel_entity_updates": "^5.0"
     },

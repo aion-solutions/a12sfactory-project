@@ -23,6 +23,10 @@
 /docker-compose.override.yml
 /local/
 
+# Ignore some Drupal scaffold files
+/web/autoload.php
+/web/autoload_runtime.php
+
 # Ignore local configuration files.
 /web/sites/*/settings.local.php
 /web/sites/development.services.yml
@@ -42,8 +46,6 @@
 /web/sites/default/default.services.yml
 /web/sites/default/default.settings.php
 /web/sites/default/settings.development.php
-
-
 
 # Ignore Drupal's file directory
 /web/sites/*/files/
