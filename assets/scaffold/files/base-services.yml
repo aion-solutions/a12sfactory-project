@@ -10,7 +10,7 @@ services:
       # Application configuration
       APP_ENV: local
       APP_SCHEME: https://
-      APP_URL: $PROJECT_NAME.a12s.local
+      APP_URL: ${APP_URL:-${PROJECT_NAME}.a12s.local}
       # History file
       HISTFILE: /history/bash_history
       HISTSIZE: 1000
@@ -31,7 +31,7 @@ services:
       SMTP_PORT: "${SMTP_PORT:-1025}"
       # Drupal installation
       DRUPAL_INSTALL_ADMIN_ACCOUNT_NAME: "${DRUPAL_INSTALL_ADMIN_ACCOUNT_NAME:-Webmaster}"
-      DRUPAL_INSTALL_ADMIN_ACCOUNT_MAIL: "${DRUPAL_INSTALL_ADMIN_ACCOUNT_MAIL:-dev@aion-solutions.lu}"
+      DRUPAL_INSTALL_ADMIN_ACCOUNT_MAIL: "${DRUPAL_INSTALL_ADMIN_ACCOUNT_MAIL:-dev@a12s.io}"
       DRUPAL_INSTALL_DEFAULT_TIMEZONE: "${DRUPAL_INSTALL_DEFAULT_TIMEZONE:-Europe/Luxembourg}"
       DRUPAL_INSTALL_DISABLE_UPDATE: "${DRUPAL_INSTALL_DISABLE_UPDATE:-1}"
       # Ensure Drush compatibility with Xdebug
@@ -50,16 +50,15 @@ services:
       # Mount the bash_history file outside the "app" mount to avoid conflicts.
       - ./local/bash_history.txt:/history/bash_history
       # PHP configuration
-      - ./services/php/php.ini:/usr/local/etc/php/php.ini:ro
       - ./local/zz-local-php.ini:/usr/local/etc/php/conf.d/zz-local-php.ini:ro
-      - ./local/php-entrypoint.sh:/usr/local/bin/php-entrypoint.sh:ro
       # Support for self-signed certificates
       - ${AION_CERTIFICATES_PATH:-~/Projects/aion-docker/traefik-db/config}/a12s.local.pem:/usr/local/share/ca-certificates/a12s.local.pem
     labels:
       - traefik.enable=false
-    entrypoint: /usr/local/bin/php-entrypoint.sh
+    # @todo copy /usr/local/etc/php/php.ini-development to /usr/local/etc/php/php.ini or not?
+    entrypoint: /bin/sh -c "apk add --no-cache ca-certificates && update-ca-certificates && php-fpm"
     extra_hosts:
-      - "$PROJECT_NAME.a12s.local:172.18.0.1"
+      - "${APP_URL:-${PROJECT_NAME}.a12s.local}:172.18.0.1"
       - "host.docker.internal:host-gateway"
 
   nginx:
@@ -69,6 +68,7 @@ services:
       - .env
     environment:
       NGINX_ALLOWED_PHP_FILES: ${NGINX_ALLOWED_PHP_FILES:-index|core/install}
+      USE_STATIC_ERROR_PAGES: false
       FASTCGI_URL: ${PROJECT_NAME}_php
       FASTCGI_PORT: 9000
       FASTCGI_EXTRA_DIRECTIVES: |
@@ -81,7 +81,7 @@ services:
       - ./services/nginx/nginx.conf:/etc/nginx/nginx.conf.template:ro
       - ./local/99-render-config.sh:/docker-entrypoint.d/99-render-config.sh:ro
     extra_hosts:
-      - "${PROJECT_NAME}.a12s.local:172.18.0.100"
+      - "${APP_URL:-${PROJECT_NAME}.a12s.local}:172.18.0.100"
 
   nginx_with_labels:
     extends:
@@ -89,6 +89,6 @@ services:
       service: nginx
     labels:
       - traefik.http.services.app-$PROJECT_NAME.loadbalancer.server.port=8000
-      - traefik.http.routers.app-$PROJECT_NAME-https.rule=Host(`$PROJECT_NAME.a12s.local`)
+      - traefik.http.routers.app-$PROJECT_NAME-https.rule=Host(`${APP_URL:-${PROJECT_NAME}.a12s.local}`)
       - traefik.http.routers.app-$PROJECT_NAME-https.tls=true
       - traefik.enable=true

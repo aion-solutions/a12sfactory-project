@@ -1,4 +1,4 @@
-FROM ghcr.io/aion-solutions/php-8.3:8.3.21-r1-xdebug
+FROM ghcr.io/aion-solutions/php-8.3:8.3.21-r2-xdebug
 
 COPY . /app
 COPY services/php/zz-drupal.ini /usr/local/etc/php/conf.d/zz-drupal.ini

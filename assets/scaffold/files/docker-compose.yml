@@ -15,13 +15,13 @@ services:
     volumes:
       # Change to "performance.prod.conf" to test the production configuration.
       - ./services/nginx/performance.dev.conf:/etc/nginx/conf.d/performance.conf
-      # Make use of the static error pages...
-      - ./services/nginx/static-error-pages:/app/static-error-pages
-      - ./services/nginx/static-error-pages.conf:/etc/nginx/conf.d/static-error-pages.conf:ro
-      - ./services/nginx/static-error-pages-location.conf:/etc/nginx/conf.d/static-error-pages-location.conf:ro
-      - ./services/nginx/static-error-pages-assets.conf:/etc/nginx/conf.d/static-error-pages-assets.conf:ro
-      # Or comment all lines above and uncomment the line below.
-      #- ./services/nginx/static-error-pages-assets.disabled.conf:/etc/nginx/conf.d/static-error-pages-assets.disabled.conf:ro
+      # Uncomment to make use of the static error pages, or...
+      #- ./services/nginx/static-error-pages:/app/static-error-pages
+      #- ./services/nginx/static-error-pages.conf:/etc/nginx/conf.d/static-error-pages.conf:ro
+      #- ./services/nginx/static-error-pages-location.conf:/etc/nginx/conf.d/static-error-pages-location.conf:ro
+      #- ./services/nginx/static-error-pages-assets.conf:/etc/nginx/conf.d/static-error-pages-assets.conf:ro
+      # ...uncomment to avoid usage of static error pages.
+      - ./services/nginx/static-error-pages-assets.disabled.conf:/etc/nginx/conf.d/static-error-pages-assets.disabled.conf:ro
     labels:
       - traefik.docker.network=a12s-local
     networks:

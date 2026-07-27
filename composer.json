@@ -143,10 +143,6 @@
                     "path": "assets/scaffold/files/local/99-render-config.sh",
                     "overwrite": false
                 },
-                "[project-root]/local/composer.Dockerfile": {
-                    "path": "assets/scaffold/files/local/composer.Dockerfile",
-                    "overwrite": false
-                },
                 "[project-root]/local/bash_history.txt": {
                     "path": "assets/scaffold/files/local/default.bash_history",
                     "overwrite": false

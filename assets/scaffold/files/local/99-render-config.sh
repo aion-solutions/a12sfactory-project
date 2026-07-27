@@ -14,11 +14,17 @@ if [ -f /app/static-error-pages/50x.html ]; then
   done
 fi
 
+# Ensure the files, included in the Nginx configuration for the "static error
+# pages" feature, exist.
+touch /etc/nginx/conf.d/static-error-pages.conf
+touch /etc/nginx/conf.d/static-error-pages-location.conf
+touch /etc/nginx/conf.d/static-error-pages-assets.conf
+
 # Default to empty string if not provided.
 FASTCGI_EXTRA_DIRECTIVES="${FASTCGI_EXTRA_DIRECTIVES:=}"
 
 # Render main config from template (substitute only these variables).
-envsubst '$FASTCGI_URL $FASTCGI_PORT $FASTCGI_EXTRA_DIRECTIVES $NGINX_ALLOWED_PHP_FILES' \
+envsubst '$NGINX_ALLOWED_PHP_FILES $FASTCGI_URL $FASTCGI_PORT $FASTCGI_EXTRA_DIRECTIVES' \
   < /etc/nginx/nginx.conf.template \
   > /etc/nginx/nginx.conf
 

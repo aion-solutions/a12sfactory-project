@@ -24,4 +24,4 @@ if [ "${OS_TYPE}" == "Linux" ]; then
   echo "Permissions updated."
 fi
 
-exec /usr/local/bin/docker-php-entrypoint php-fpm
+exec php-fpm
