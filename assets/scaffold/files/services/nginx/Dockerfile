@@ -1,18 +1,21 @@
 FROM nginx:1.28-alpine
 
-ARG NGINX_ALLOWED_PHP_FILES=index
-# Default values for "fastcgi_pass".
-ARG FASTCGI_URL=backend
-ARG FASTCGI_PORT=9000
-
-# Build-time defaults for tuning (can be overridden at runtime via env).
-ARG FASTCGI_EXTRA_DIRECTIVES=''
-
-ARG USE_STATIC_ERROR_PAGES=false
-
 COPY . /app
-COPY services/nginx/nginx.conf /etc/nginx/nginx.conf.template
+COPY services/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY services/nginx/performance.prod.conf /etc/nginx/conf.d/performance.conf
+COPY services/nginx/fastcgi-php.conf.template /etc/nginx/fastcgi-php.conf.template
+COPY services/nginx/docker-entrypoint.d/99-render-config.sh /docker-entrypoint.d/99-render-config.sh
+
+# FASTCGI_URL/FASTCGI_PORT/NGINX_ALLOWED_PHP_FILES/FASTCGI_EXTRA_DIRECTIVES are no longer build
+# args: nginx.conf is a plain static file (the container's root filesystem is read-only), and only
+# fastcgi-php.conf.template is rendered - into /etc/nginx/generated/fastcgi-php.conf, a separate
+# writable volume - at container *start* by /docker-entrypoint.d/99-render-config.sh. Each
+# deployment sets these as ordinary Kubernetes env vars matching its own environment, instead of
+# one value baked into the image for every environment forever (see that script's own docstring
+# for the incident this replaces). /etc/nginx/generated is created here too so a plain `docker run`
+# without the Kubernetes volume mounted still has somewhere to write on a writable root filesystem.
+RUN chmod +x /docker-entrypoint.d/99-render-config.sh \
+ && mkdir -p /etc/nginx/generated
 
 # Keep static error pages outside the web root.
 COPY services/nginx/static-error-pages /app/static-error-pages
@@ -35,10 +38,3 @@ RUN if [ "$USE_STATIC_ERROR_PAGES" = "true" ]; then \
       : > /etc/nginx/conf.d/static-error-pages-location.conf && \
       rm -rf /app/static-error-pages; \
     fi
-
-# Add template processing before copying the configuration file and decline 50x
-# error page to common variants.
-RUN envsubst "\${NGINX_ALLOWED_PHP_FILES} \${FASTCGI_URL} \${FASTCGI_PORT} \${FASTCGI_EXTRA_DIRECTIVES}" \
-      < /etc/nginx/nginx.conf.template \
-      > /etc/nginx/nginx.conf \
-    && rm -f /etc/nginx/nginx.conf.template \

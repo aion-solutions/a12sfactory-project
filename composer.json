@@ -175,8 +175,24 @@
                     "path": "assets/scaffold/files/services/nginx/Dockerfile",
                     "overwrite": false
                 },
+                "[project-root]/services/nginx/docker-entrypoint.d/99-render-config.sh": {
+                    "path": "assets/scaffold/files/services/nginx/docker-entrypoint.d/99-render-config.sh",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/fastcgi-php.conf.template": {
+                    "path": "assets/scaffold/files/services/nginx/fastcgi-php.conf.template",
+                    "overwrite": false
+                },
                 "[project-root]/services/nginx/nginx.conf": {
                     "path": "assets/scaffold/files/services/nginx/nginx.conf",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/performance.dev.conf": {
+                    "path": "assets/scaffold/files/services/nginx/performance.dev.conf",
+                    "overwrite": false
+                },
+                "[project-root]/services/nginx/performance.prod.conf": {
+                    "path": "assets/scaffold/files/services/nginx/performance.prod.conf",
                     "overwrite": false
                 },
                 "[project-root]/services/nginx/static-error-pages.conf": {

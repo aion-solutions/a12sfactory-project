@@ -28,6 +28,7 @@
 **/*.profile
 **/*.po
 **/*.sh
++!services/nginx/docker-entrypoint.d/*.sh
 **/*.sql
 **/*.theme
 **/*.tpl.php
