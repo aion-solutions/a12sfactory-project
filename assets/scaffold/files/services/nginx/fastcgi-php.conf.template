@@ -28,6 +28,8 @@ location ~* ^/(${NGINX_ALLOWED_PHP_FILES})\.php$ {
     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     fastcgi_param PATH_INFO $fastcgi_path_info;
     fastcgi_param QUERY_STRING $query_string;
+    # Request id shared with the access log (rid=) and, through Monolog's WebProcessor, with Drupal's logs.
+    fastcgi_param UNIQUE_ID $request_id;
     fastcgi_intercept_errors on;
     fastcgi_buffers 16 16k;
     fastcgi_buffer_size 32k;

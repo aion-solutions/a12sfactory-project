@@ -60,7 +60,7 @@
         "composer-exit-on-patch-failure": true,
         "a12s_compiler": {
             "node-modules-path": "../node_modules",
-            "sources-path": "web/themes/custom/certina_workplace"
+            "sources-path": "web/themes/custom/a12s_basetheme"
         },
         "drupal-scaffold": {
             "allowed-packages": [
